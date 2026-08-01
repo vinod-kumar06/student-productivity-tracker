@@ -1,0 +1,9 @@
+in cmd:-
+
+
+cd "C:\Users\Sujal Shetty\OneDrive\Desktop\STUDENT PRODUCTIVITY TRACKER\backend"
+mvn spring-boot:run
+
+in website:-
+
+C:\Users\Sujal Shetty\OneDrive\Desktop\STUDENT PRODUCTIVITY TRACKER\frontend\register.html

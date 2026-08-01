@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Productivity Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <header class="topbar">
+        <div class="brand">
+            <h1>Student Productivity Tracker</h1>
+            <span id="userName">Welcome</span>
+        </div>
+        <button id="logoutBtn" class="button secondary" type="button">Logout</button>
+    </header>
+
+    <main class="dashboard">
+        <section class="stats-grid" aria-label="Progress summary">
+            <div class="card stat">
+                <span>Total Tasks</span>
+                <strong id="totalTasks">0</strong>
+            </div>
+            <div class="card stat">
+                <span>Completed</span>
+                <strong id="completedTasks">0</strong>
+            </div>
+            <div class="card stat">
+                <span>Pending</span>
+                <strong id="pendingTasks">0</strong>
+            </div>
+            <div class="card stat">
+                <span>Completion</span>
+                <strong id="completionPercentage">0%</strong>
+            </div>
+        </section>
+
+        <section class="main-grid">
+            <div class="card">
+                <div class="section-title">
+                    <h2 id="formTitle">Add Task</h2>
+                    <p>Create, update, complete, and filter study tasks.</p>
+                </div>
+
+                <form id="taskForm" class="task-form">
+                    <div class="form-row">
+                        <label for="title">Title</label>
+                        <input id="title" name="title" type="text" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="deadline">Deadline</label>
+                        <input id="deadline" name="deadline" type="date">
+                    </div>
+
+                    <div class="form-row wide">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority">
+                            <option>Low</option>
+                            <option selected>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="PENDING" selected>Pending</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                    </div>
+
+                    <button id="submitTaskBtn" class="button" type="submit">Add Task</button>
+                    <button id="cancelEditBtn" class="button secondary" type="button" hidden>Cancel Edit</button>
+                </form>
+
+                <div class="filters" aria-label="Task filters">
+                    <button class="filter-btn active" data-filter="ALL" type="button">All</button>
+                    <button class="filter-btn" data-filter="COMPLETED" type="button">Completed</button>
+                    <button class="filter-btn" data-filter="PENDING" type="button">Pending</button>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+            </div>
+
+            <aside class="side-stack">
+                <section class="card timer">
+                    <div class="section-title">
+                        <h2>Pomodoro Timer</h2>
+                        <p>Focus for 25 minutes, then recharge for 5.</p>
+                    </div>
+
+                    <div class="timer-mode">
+                        <button class="mode-btn active" data-mode="focus" type="button">Focus</button>
+                        <button class="mode-btn" data-mode="break" type="button">Break</button>
+                    </div>
+
+                    <div id="timerDisplay" class="timer-display">25:00</div>
+
+                    <div class="timer-controls">
+                        <button id="startTimer" class="button" type="button">Start</button>
+                        <button id="pauseTimer" class="button secondary" type="button">Pause</button>
+                        <button id="resetTimer" class="button secondary" type="button">Reset</button>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="section-title">
+                        <h2>Daily Analytics</h2>
+                        <p>Today completed: <strong id="tasksToday">0</strong> | Score: <strong id="productivityScore">0/100</strong></p>
+                    </div>
+                    <div id="analyticsBars" class="analytics-bars" aria-label="Productivity bar chart"></div>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
